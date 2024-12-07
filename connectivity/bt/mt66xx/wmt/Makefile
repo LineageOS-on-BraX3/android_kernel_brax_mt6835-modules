@@ -18,6 +18,10 @@ endif
 #    ccflags-y += -D PM_QOS_CONTROL=0
 #endif
 
+ifndef MODULE_DIR
+    MODULE_DIR := $(TOP)/mt6835-modules
+endif
+
 # Force build fail on modpost warning
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 
@@ -58,13 +62,13 @@ endif
 ###############################################################################
 # To include BT driver dependent header file
 
-WMT_SRC_FOLDER := $(TOP)/vendor/mediatek/kernel_modules/connectivity/common
+WMT_SRC_FOLDER := $(MODULE_DIR)/connectivity/common
 ccflags-y += -I$(WMT_SRC_FOLDER)/common_main/include
 ccflags-y += -I$(WMT_SRC_FOLDER)/common_main/linux/include
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
 ccflags-y += -I$(WMT_SRC_FOLDER)/debug_utility
 endif
-ccflags-y += -I$(src)/../include/btif
+ccflags-y += -I$(MODULE_DIR)/connectivity/bt/mt66xx/wmt/../include/btif
 
 ###############################################################################
 
